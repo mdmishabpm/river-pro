@@ -11,6 +11,10 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: false,
+    // Local dev without `vercel dev`: forward /api to the FastAPI backend.
+    proxy: {
+      '/api': 'http://127.0.0.1:8000',
+    },
   },
   preview: {
     port: 4173,

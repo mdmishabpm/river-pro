@@ -1,12 +1,13 @@
 /**
  * RiverGuard AI — API client.
  *
- * The FastAPI service ships with the project and listens on :8000.
- * Override the origin with VITE_API_BASE_URL when the backend lives
- * somewhere else (deployment, tunnel, remote host).
+ * By default requests are same-origin (relative "/api/..."). On Vercel the
+ * top-level rewrite routes /api/* to the backend service; with `npm run dev`
+ * the Vite dev server proxies /api to the FastAPI app on :8000.
+ * Set VITE_API_BASE_URL only if the backend lives on a different origin.
  */
 
-const DEFAULT_ORIGIN = "http://127.0.0.1:8000";
+const DEFAULT_ORIGIN = "";
 
 export const API_BASE = (
   import.meta.env.VITE_API_BASE_URL || DEFAULT_ORIGIN
