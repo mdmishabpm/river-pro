@@ -28,6 +28,7 @@ pnpm-debug.log*
 !.env.example
 
 # ---- Editors / OS ----------------------------------------------------
+.qoder/
 .vscode/*
 !.vscode/extensions.json
 .idea/
