@@ -463,3 +463,59 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------
+   Landing page motion
+   --------------------------------------------------------------- */
+.lp { scroll-behavior: smooth; }
+.lp .font-display { font-weight: 400; }
+
+@keyframes lp-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lp-rise { animation: lp-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes lp-kenburns {
+  from { transform: scale(1.0); }
+  to { transform: scale(1.07); }
+}
+.lp-kenburns { transform-origin: 50% 50%; animation: lp-kenburns 28s ease-in-out infinite alternate; }
+
+/* light that travels along the river */
+.lp-flow { stroke-dasharray: 0.045 0.955; animation: lp-flow 9s linear infinite; }
+.lp-flow-b { stroke-dasharray: 0.02 0.48; animation-duration: 14s; animation-delay: -4s; }
+@keyframes lp-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1; }
+}
+
+/* pollution released at the industrial station, drifting downstream */
+.lp-plume-flow { stroke-dasharray: 0.16 1; stroke-dashoffset: -0.3; opacity: 0; animation: lp-plume 11s ease-in-out infinite; }
+@keyframes lp-plume {
+  0% { stroke-dashoffset: -0.3; opacity: 0; }
+  12% { opacity: 0.9; }
+  85% { opacity: 0.7; }
+  100% { stroke-dashoffset: -1.16; opacity: 0; }
+}
+.lp-plume { transform-box: fill-box; transform-origin: center; animation: lp-plume-bloom 11s ease-out infinite; }
+@keyframes lp-plume-bloom {
+  0% { transform: scale(0.2); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.lp-ping { transform-box: fill-box; transform-origin: center; animation: lp-ping 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes lp-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.lp-steps-line { transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.lp-steps-line.is-on { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-rise, .lp-kenburns, .lp-flow, .lp-plume-flow, .lp-plume, .lp-ping { animation: none !important; }
+  .lp-plume-flow, .lp-plume { opacity: 0; }
+  .lp-steps-line { transition: none; transform: scaleX(1); }
+}

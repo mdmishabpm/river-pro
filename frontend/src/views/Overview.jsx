@@ -522,7 +522,7 @@ export default function Overview({
             icon={Waves}
             className="mt-4"
             title="No stations reporting"
-            description="The FastAPI telemetry service returned an empty station set. Check the backend on port 8000."
+            description="The FastAPI telemetry service returned an empty station set. Check that the backend service is running."
           />
         ) : (
           <div className="mt-4 overflow-x-auto">

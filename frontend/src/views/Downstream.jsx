@@ -268,7 +268,7 @@ export default function Downstream({ stations, scenario }) {
         <ErrorState
           message={impactRes.error.message}
           onRetry={impactRes.refresh}
-          hint="uvicorn app.main:app --reload  ·  http://127.0.0.1:8000"
+          hint="Check that the backend service is running, then retry."
         />
       ) : null}
 

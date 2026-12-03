@@ -32,6 +32,7 @@ export default {
         },
       },
       fontFamily: {
+        display: ["Instrument Serif", "Georgia", "serif"],
         sans: [
           "Inter",
           "ui-sans-serif",

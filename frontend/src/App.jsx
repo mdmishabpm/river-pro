@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2, Info, Loader2, RefreshCw, X } from "lucide
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import LoginScreen from "./components/LoginScreen";
+import Landing from "./components/Landing";
 import Overview from "./views/Overview";
 import Monitoring from "./views/Monitoring";
 import Alerts from "./views/Alerts";
@@ -85,6 +86,7 @@ function Toast({ toast, onDismiss }) {
 
 export default function App() {
   const [session, setSession] = useState(() => readSession());
+  const [showLogin, setShowLogin] = useState(false);
   const [view, setView] = useState("overview");
   const [scenario, setScenario] = useState("baseline");
   const [scenarioPending, setScenarioPending] = useState(false);
@@ -209,6 +211,10 @@ export default function App() {
     setView("overview");
   }, []);
 
+  if (!session && !showLogin) {
+    return <Landing onEnter={() => setShowLogin(true)} />;
+  }
+
   if (!session) {
     return (
       <LoginScreen
@@ -298,10 +304,10 @@ export default function App() {
               <ErrorState
                 message={
                   stationsRes.error?.message ||
-                  "The telemetry service is not responding on port 8000."
+                  "The telemetry service is not responding."
                 }
                 onRetry={refreshAll}
-                hint="Start the backend:  cd backend ; uvicorn app.main:app --reload"
+                hint="Running locally? Start the backend with: cd backend && uvicorn app.main:app --reload"
               />
             </div>
           ) : null}

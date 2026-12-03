@@ -241,7 +241,7 @@ export default function Alerts({
         <ErrorState
           message={error}
           onRetry={onRefresh}
-          hint="uvicorn app.main:app --reload  ·  http://127.0.0.1:8000"
+          hint="Check that the backend service is running, then retry."
         />
       ) : null}
 
