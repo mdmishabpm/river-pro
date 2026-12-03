@@ -20,6 +20,7 @@ import {
 import { DEMO_ACCOUNT, signIn } from "../lib/auth";
 import { cx } from "../lib/format";
 import { StatusDot } from "./ui";
+import PhotoBackdrop from "./PhotoBackdrop";
 
 const HIGHLIGHTS = [
   {
@@ -101,7 +102,8 @@ export default function LoginScreen({ onAuthenticated, backendOnline }) {
     );
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-abyss-950">
+    <div className="relative isolate min-h-screen overflow-hidden bg-abyss-950">
+      <PhotoBackdrop />
       {/* Ambient background */}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.4]" />
       <div className="pointer-events-none absolute -left-40 top-[-12%] h-[520px] w-[520px] rounded-full bg-aqua-500/12 blur-[120px] animate-aurora" />

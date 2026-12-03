@@ -519,3 +519,8 @@
   .lp-plume-flow, .lp-plume { opacity: 0; }
   .lp-steps-line { transition: none; transform: scaleX(1); }
 }
+
+/* slow drift on the full-page photo */
+@keyframes pb-drift { from { transform: scale(1) translate3d(0,0,0); } to { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); } }
+.pb-photo { animation: pb-drift 40s ease-in-out infinite alternate; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .pb-photo { animation: none; } }

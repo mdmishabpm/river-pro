@@ -5,6 +5,7 @@ import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import LoginScreen from "./components/LoginScreen";
 import Landing from "./components/Landing";
+import PhotoBackdrop from "./components/PhotoBackdrop";
 import Overview from "./views/Overview";
 import Monitoring from "./views/Monitoring";
 import Alerts from "./views/Alerts";
@@ -267,9 +268,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-abyss-950 text-slate-100">
+    <div className="isolate min-h-screen bg-abyss-950 text-slate-100">
+      <PhotoBackdrop />
       {/* Ambient backdrop */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden">
         <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-aqua-500/[0.07] blur-[130px]" />
         <div className="absolute -right-40 top-1/3 h-[460px] w-[460px] rounded-full bg-mint-500/[0.05] blur-[130px]" />
         <div className="absolute inset-0 bg-grid opacity-[0.18]" />
